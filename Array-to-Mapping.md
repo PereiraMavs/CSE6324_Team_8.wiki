@@ -43,5 +43,6 @@ contract ArrayUsageExample {
     }
 }
 ```
+In the above smart contract, the we can use maps instead of the 2 arrays created to save gas.
 ### Recommendation
 Use solidity version 0.8.18 with slither
