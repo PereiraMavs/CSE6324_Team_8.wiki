@@ -33,6 +33,9 @@ contract Loop {
 
 These two loops can be merged into one and gas cost for multiple `JUMP` statement will be saved
 
+### Recommendation
+use solidity version 0.8.18 with slither
+
 ## Array to Mapping
 
 Using a map instead of an array in a smart contract can help save gas in certain situations. Primarily because:
