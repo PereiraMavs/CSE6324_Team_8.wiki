@@ -38,14 +38,16 @@ use solidity version 0.8.18 with slither
 
 ## Array to Mapping
 
-Using a map instead of an array in a smart contract can help save gas in certain situations. Primarily because:
+In Solidity, mapping is more cost-effective than arrays, marking a departure from typical storage mechanisms. The Ethereum Virtual Machine(EVM) operated by storing arrays as separate allocations rather than consecutively in memory. While arrays can be compacted, mappings cannot be. Consequently when dealing with compactable elements like uint8, employing an array is the more economical choice.
+ 
+Map would be a better choice, primarily because:
 * Maps allow efficient random access, while arrays become costlier with size.
 * Maps have lower gas cost for storage operations.
 * Maps reduce the need for loops, which consume gas.
 * Maps are more space-efficient when not all keys have values.
 * Maps can help delay reaching the storage limit.
 
-Even though maps are often more gas-efficient than arrays, but the choice depends on your specific use case and data access patterns in the contract.
+However, with mappings, we cannot determine their length or iterate thorough all their elements, so your choice between an array and a mapping may be influenced by your specific use case and gas requirements. 
  
 ### Configuration
 * check: `Array-to-mapping`
