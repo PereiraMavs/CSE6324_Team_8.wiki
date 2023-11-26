@@ -83,7 +83,41 @@ contract ArrayUsageExample {
     }
 }
 ```
-In the above smart contract, the we can use maps instead of the 2 arrays created to save gas.
+In the above smart contract, we can use maps instead of the 2 arrays created to save gas.
 
 ### Recommendation
 use solidity version 0.8.18 with slither
+
+## Redundant SSTORE operation
+
+This pattern indicates a storage that is never used (e.g., SLOAD) after definition (i.e., SSTORE). Redundant SSTORE operations waste disk space and much money as the gas cost of SSTORE is high.
+
+### Configuration
+* check: `redundant-store`
+* severity: `Optimization`
+* confidence: `Medium`
+
+### Exploit Scenario
+
+```
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.18;
+
+contract RedundantExample {
+    uint baseprice;
+    uint check;
+    uint another = 0;
+    function setBasePrice(uint new_baseprice) public {
+        baseprice = new_baseprice;
+        for(uint i = 0; i < new_baseprice; i++) {
+            check = new_baseprice + i;
+        }
+
+        if (new_baseprice > 10) {
+            baseprice = baseprice + 1;
+        }
+    }
+}
+```
+
+variable 'another' and 'check' has storage operation but they were not used in any of the flows, causing redundant SSTORE operation.
