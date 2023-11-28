@@ -121,3 +121,10 @@ contract RedundantExample {
 ```
 
 variable 'another' and 'check' has storage operation but they were not used in any of the flows, causing redundant SSTORE operation.
+
+# Gas Estimate from Opcodes
+
+* solidity codes turned into opcodes using solc compiler
+  `solc --opcodes filename`
+* Opcode minimum gas values collected from [evm.codes](https://www.evm.codes/)
+* Compared against collected value to get a rough estimate
